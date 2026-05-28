@@ -1,0 +1,26 @@
+[project]
+name = "tg-digest-image"
+version = "0.1.0"
+description = "Render a branded weekly-digest image (1080x1080 PNG) from an SVG template and post it to a Telegram channel — with a link-preview trick so the photo+caption survives Telegram's 1024-char caption limit."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+    "aiogram>=3.4",
+    "aiohttp>=3.9",
+    "cairosvg>=2.7",
+    "jinja2>=3.1",
+    "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.8",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+exclude = ["tests/"]

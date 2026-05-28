@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" font-family="'JetBrains Mono','DejaVu Sans Mono','Menlo','Liberation Mono','Courier New',monospace">
+  <!-- background -->
+  <rect width="1080" height="1080" fill="#0B1614"/>
+
+  <!-- terminal corner: top-left -->
+  <g stroke="#4ADE80" stroke-width="3" fill="none">
+    <path d="M 78 80 L 78 200"/>
+    <path d="M 78 80 L 200 80"/>
+  </g>
+
+  <!-- terminal corner: bottom-right -->
+  <g stroke="#4ADE80" stroke-width="3" fill="none">
+    <path d="M 1002 1000 L 1002 900"/>
+    <path d="M 1002 1000 L 902 1000"/>
+  </g>
+
+  <!-- top-right week tag -->
+  <text x="1002" y="130" text-anchor="end" font-size="24" fill="#4ADE80" letter-spacing="0.5">$ DIGEST.SH --WEEK={{ week_number }}</text>
+
+  <!-- title block: $ ГЕМБЛА & ФИНАНСЫ -->
+  <text x="78" y="260" font-size="58" font-weight="700" letter-spacing="2">
+    <tspan fill="#4ADE80">$</tspan>
+    <tspan fill="#F0F0F0" dx="18">ГЕМБЛА</tspan>
+    <tspan fill="#4ADE80" dx="18">&amp;</tspan>
+    <tspan fill="#F0F0F0" dx="18">ФИНАНСЫ</tspan>
+  </text>
+  <!-- > JOBS ▌ -->
+  <text x="78" y="332" font-size="58" font-weight="700" letter-spacing="2">
+    <tspan fill="#4ADE80">&gt;</tspan>
+    <tspan fill="#4ADE80" dx="18">JOBS</tspan>
+  </text>
+  <!-- caret cursor block — placed after "JOBS" with small gap -->
+  <rect x="325" y="290" width="22" height="48" fill="#4ADE80"/>
+
+  <!-- date range subline -->
+  <text x="78" y="390" font-size="20" fill="#5C6470" letter-spacing="2">ДАЙДЖЕСТ НЕДЕЛИ · {{ date_range }}</text>
+
+  <!-- divider -->
+  <line x1="78" y1="430" x2="1002" y2="430" stroke="#1F2A28" stroke-width="2"/>
+
+  <!-- vacancies (up to 5). 5 rows × 95px ending around y=915 -->
+  {% set row_height = 95 %}
+  {% set start_y = 510 %}
+  {% for v in vacancies[:5] %}
+  {% set y = start_y + loop.index0 * row_height %}
+  <text x="78" y="{{ y }}" font-size="34" font-weight="700" fill="#4ADE80">{{ '%02d'|format(loop.index) }}</text>
+  <text x="200" y="{{ y }}" font-size="34" font-weight="700" fill="#F0F0F0">{{ v.title }}</text>
+  <text x="200" y="{{ y + 28 }}" font-size="20" fill="#5C6470">{{ v.meta }}</text>
+  {% endfor %}
+
+  <!-- footer divider sits above the bottom-right bracket -->
+  <line x1="78" y1="985" x2="1002" y2="985" stroke="#1F2A28" stroke-width="2"/>
+
+  <!-- footer total + reply -->
+  <text x="78" y="1022" font-size="22" fill="#4ADE80">&gt; total: {{ total_offers }} offers this week</text>
+  <text x="78" y="1054" font-size="22" fill="#F0F0F0">&gt; reply: {{ handle }}</text>
+</svg>
